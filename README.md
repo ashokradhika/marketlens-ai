@@ -136,6 +136,8 @@ extraction missed:
 - **Contradicted** points are removed and listed with the reason.
 - **Weak** points stay, with a reviewer's note, and cannot be high priority.
 - Model numbers and prices that are not in the checked facts are flagged.
+- Points that rely on something **not being found** get a note, because that does not
+  prove a product lacks it.
 
 If planning or discovery fails, the workflow goes straight to a partial report.
 Code checks the LLM's answers: competitors, model numbers and prices must appear

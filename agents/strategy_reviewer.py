@@ -4,7 +4,8 @@ The strategy agent sees only the extracted findings. If a product was missed dur
 extraction, it may wrongly conclude that a brand lacks a feature. This agent goes
 back to the collected pages, so it needs no new web searches:
 
-1. Code checks that model numbers and prices in each point appear in the findings.
+1. Code checks that model numbers and prices in each point appear in the findings,
+   and marks points that rely on something not being found.
 2. Code searches every collected page for text that could prove a point wrong.
 3. The LLM judges each point against the findings and that text.
 4. Fixed rules: contradicted points are removed, weak ones get a visible note and
@@ -45,6 +46,18 @@ MAX_PASSAGES_PER_POINT = 14
 MAX_PASSAGES_PER_PAGE = 3
 PASSAGE_CHARS = 450
 NOT_CHECKED = "Not checked"
+NOT_FOUND_NOTE = (
+    "Relies on something not being found, which does not prove it is missing. "
+    "Check the maker's specifications first"
+)
+# "no Pioneer finding lists HDMI", "was not found", "does not mention", "every output found is 4V"
+ABSENCE = re.compile(
+    r"\bno (?:[\w-]+ ){0,3}(?:findings?|evidence|equivalent)\b"
+    r"|\b(?:not|never|neither)\b[^.]{0,20}\b(?:found|mentioned|listed|shown|documented)\b"
+    r"|\b(?:do|does|did) not (?:\w+ )?(?:appear|mention|list|show)\b"
+    r"|\bevery [^.]{0,40}\bfound\b",
+    re.IGNORECASE,
+)
 PRIORITY_ORDER = {"high": 0, "medium": 1, "low": 2}
 logger = logging.getLogger(__name__)
 
@@ -96,6 +109,8 @@ def review_strategy(state: ResearchState, llm: BaseChatModel) -> dict:
     for point in points:
         if unknown := details_not_found(point.text, findings):
             point.notes.append(f"Not in the checked facts: {', '.join(unknown)}")
+        if point.item and not point.notes and ABSENCE.search(point.text):
+            point.notes.append(NOT_FOUND_NOTE)
     reviewed = apply_review(strategy, points)
 
     noted = sum(bool(p.notes) and p.verdict is not PointVerdict.CONTRADICTED for p in points)

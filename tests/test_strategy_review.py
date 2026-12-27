@@ -2,7 +2,7 @@
 
 import pytest
 
-from agents.strategy_reviewer import details_not_found, find_passages, review_strategy
+from agents.strategy_reviewer import ABSENCE, details_not_found, find_passages, review_strategy
 from models.drafts import ReviewDraft
 from models.schemas import (
     Finding,
@@ -114,3 +114,18 @@ def test_recheck_redoes_only_the_strategy():
     [advice] = after.strategy.recommendations
     assert advice.search_terms == ["feature", "new feature"] and before.strategy is None
     assert after.findings == before.findings and len(after.events) == 2
+
+
+@pytest.mark.parametrize(
+    ("text", "flagged"),
+    [
+        ("Sony lists an HDMI input, and no Pioneer finding lists one.", True),
+        ("LDAC was not found in Pioneer's findings.", True),
+        ("Pioneer's Bluetooth listings do not mention it.", True),
+        ("Every Pioneer output found is 4V or 2V.", True),
+        ("Pioneer's list price is $80 above Sony's.", False),
+        ("The DMH-1800NEX supports only wired CarPlay.", False),
+    ],
+)
+def test_claims_that_rely_on_something_not_found(text, flagged):
+    assert bool(ABSENCE.search(text)) is flagged
