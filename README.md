@@ -10,6 +10,24 @@ First use case: Pioneer Electronics, US aftermarket car multimedia receivers.
 reviews, has been run live with OpenRouter and Tavily. Exa and Context.dev are tested
 offline only so far. Langfuse monitoring is not built yet.
 
+![Dashboard overview with demo data](docs/images/overview.png)
+
+*All screenshots use the built-in demo. Its brands, products and prices are fictional.*
+
+## Screenshots
+
+**Products:** compare up to five products side by side.
+
+![Side-by-side product comparison](docs/images/products.png)
+
+**Pricing:** list, store and sale prices are kept apart.
+
+![Price chart by product](docs/images/pricing.png)
+
+**Strategy:** recommendations are marked as AI opinion and link to their sources.
+
+![Prioritized recommendations](docs/images/strategy.png)
+
 ## Set up (Windows PowerShell)
 
 You need [uv](https://docs.astral.sh/uv/), which also installs Python 3.12.
@@ -79,12 +97,25 @@ To redo only the strategy of the newest saved report, without paying for searche
 
 ## How it works
 
+```mermaid
+flowchart TD
+    A[Plan the research] --> B[Discover and rank competitors]
+    B --> C[Create one task per brand]
+    C --> D1[Main brand:<br/>research and extract]
+    C --> D2[Competitor 1:<br/>research and extract]
+    C --> D3[More competitors:<br/>research and extract]
+    D1 --> E[Validate the evidence]
+    D2 --> E
+    D3 --> E
+    E -->|Important facts missing,<br/>at most 2 extra rounds| C
+    E --> F[Read customer reviews]
+    F --> G[Write the strategy and SWOT]
+    G --> H[Review the strategy<br/>against the collected pages]
+    H --> I[Cited report and quality scores]
 ```
-plan -> discover -> create_tasks -> one parallel worker per brand (research + extract)
-     -> validate -> sentiment -> strategy -> review -> report
-          |  ^
-          v  |  focused extra research, at most 2 rounds
-```
+
+The brands are researched at the same time. Extra rounds cover only the missing facts,
+and reading customer reviews can be turned off.
 
 Confidence is set by fixed rules, not by the LLM:
 
@@ -93,9 +124,10 @@ Confidence is set by fixed rules, not by the LLM:
 - **Low:** only partly supported, or not checked
 
 **Customer reviews** are read by a separate agent, up to 30 per brand. For the United
-States it skips other countries' sites, and it always skips complaint-only sites. Each opinion needs an exact quote,
-and code drops any quote that is not on its page. Code also does the counting. The
-result is a small sample, not a survey, and the strategy does not use it.
+States it skips most foreign sites, and it always skips known complaint-only sites.
+Each opinion needs an exact quote, and code drops any quote that is not on its page.
+Code also does the counting. The result is a small sample, not a survey, and the
+strategy does not use it.
 
 The **strategy review** looks for mistakes in the AI's advice. It searches every
 collected page for text that could prove a point wrong, including products that
