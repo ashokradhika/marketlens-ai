@@ -1,0 +1,35 @@
+# Navy, white and teal theme. Text and buttons keep readable contrast.
+
+[server]
+# Only this computer can open the dashboard. It can spend your API credits,
+# so do not expose it to your network without adding a login first.
+address = "localhost"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0F7F77"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F2744"
+linkColor = "#0B6E67"
+borderColor = "#CBD5E1"
+showWidgetBorder = true
+baseRadius = "6px"
+baseFontSize = 15
+headingFontSizes = ["28px", "22px", "18px", "16px", "15px", "14px"]
+dataframeHeaderBackgroundColor = "#E2E8F0"
+chartCategoricalColors = ["#257DE0", "#F47230", "#00B894", "#8A94A6"]
+
+[theme.sidebar]
+backgroundColor = "#0F2744"
+secondaryBackgroundColor = "#1B3A5F"
+textColor = "#F8FAFC"
+linkColor = "#5EEAD4"
+borderColor = "#47678D"
+primaryColor = "#0F7F77"

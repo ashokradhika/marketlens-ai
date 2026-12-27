@@ -1,0 +1,2067 @@
+{
+  "research_id": "demo0000",
+  "mode": "demo",
+  "request": {
+    "company": "Lumora Audio",
+    "category": "automotive multimedia receivers and head units",
+    "geography": "United States",
+    "competitor_count": 3,
+    "news_days": 90,
+    "customer_sentiment": true,
+    "excluded_topics": [
+      "Pioneer DJ"
+    ]
+  },
+  "generated_at": "2026-12-15T10:00:00Z",
+  "competitors": [
+    {
+      "name": "Tarnvik Sound",
+      "official_website": "https://www.tarnvik.example/",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "overlap": {
+        "product_portfolio": 92,
+        "target_customer": 85,
+        "geographic_presence": 90,
+        "pricing_segment": 84,
+        "distribution_channel": 88
+      },
+      "reason": "Overlaps in every price tier and sells through the same specialist stores.",
+      "source_ids": [
+        "S0b4ef1ebd7",
+        "Sd487a4ad7a"
+      ],
+      "relevance_score": 88
+    },
+    {
+      "name": "Quillon Drive",
+      "official_website": "https://www.quillon.example/",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "overlap": {
+        "product_portfolio": 84,
+        "target_customer": 72,
+        "geographic_presence": 88,
+        "pricing_segment": 80,
+        "distribution_channel": 60
+      },
+      "reason": "Similar products, but sold mainly online.",
+      "source_ids": [
+        "S09e5efedcc",
+        "Sd487a4ad7a"
+      ],
+      "relevance_score": 78
+    },
+    {
+      "name": "Brasswood Mobile",
+      "official_website": "https://www.brasswood.example/",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "overlap": {
+        "product_portfolio": 62,
+        "target_customer": 55,
+        "geographic_presence": 85,
+        "pricing_segment": 40,
+        "distribution_channel": 58
+      },
+      "reason": "Competes with entry-level models only.",
+      "source_ids": [
+        "Sc42a2e7bc8",
+        "Sd487a4ad7a"
+      ],
+      "relevance_score": 60
+    }
+  ],
+  "profiles": [
+    {
+      "brand": "Lumora Audio",
+      "overview": "Invented maker of in-dash receivers, sold through specialist car audio stores.",
+      "target_customers": "Drivers upgrading older cars",
+      "market_positioning": "Mid-range to premium, with a focus on sound quality",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "key_differentiators": [
+        "Wired and wireless CarPlay on most models",
+        "Wide price range"
+      ],
+      "source_ids": [
+        "S6242e8fd79"
+      ]
+    },
+    {
+      "brand": "Tarnvik Sound",
+      "overview": "Invented brand known for camera-ready receivers.",
+      "target_customers": "Truck and SUV owners",
+      "market_positioning": "Premium features at mid-range prices",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "key_differentiators": [
+        "Up to four camera inputs",
+        "Two-year warranty on upper models"
+      ],
+      "source_ids": [
+        "S0b4ef1ebd7"
+      ]
+    },
+    {
+      "brand": "Quillon Drive",
+      "overview": "Invented brand selling wireless-first receivers online.",
+      "target_customers": "Phone-first drivers who install receivers themselves",
+      "market_positioning": "Wireless as standard",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "key_differentiators": [
+        "Wireless phone connection on every model",
+        "Largest screen in this sample"
+      ],
+      "source_ids": [
+        "S09e5efedcc"
+      ]
+    },
+    {
+      "brand": "Brasswood Mobile",
+      "overview": "Invented budget brand sold in general stores.",
+      "target_customers": "Price-conscious buyers",
+      "market_positioning": "Entry-level value",
+      "product_categories": [
+        "Multimedia receivers"
+      ],
+      "key_differentiators": [
+        "Lowest prices in this sample"
+      ],
+      "source_ids": [
+        "Sc42a2e7bc8"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "brand": "Lumora Audio",
+      "name": "6.8-inch multimedia receiver",
+      "model_number": "LM-450",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 299.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Lumora Audio",
+          "availability": null,
+          "source_ids": [
+            "S9e402eba04"
+          ]
+        },
+        {
+          "amount": 279.99,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "Sfe47d5695a"
+          ]
+        }
+      ],
+      "screen_size_inches": 6.8,
+      "display_type": "Capacitive touchscreen",
+      "apple_carplay": "wired",
+      "android_auto": "wired",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "1 rear camera input",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "S9e402eba04"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Lumora Audio",
+      "name": "6.8-inch multimedia receiver",
+      "model_number": "LM-650",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 449.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Lumora Audio",
+          "availability": null,
+          "source_ids": [
+            "Sbbbbc1dbbd"
+          ]
+        },
+        {
+          "amount": 429.99,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "Sdc9f1502e1"
+          ]
+        },
+        {
+          "amount": 389.99,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Audio Lane",
+          "availability": null,
+          "source_ids": [
+            "S96cb6e4f54"
+          ]
+        }
+      ],
+      "screen_size_inches": 6.8,
+      "display_type": "Capacitive touchscreen",
+      "apple_carplay": "wired and wireless",
+      "android_auto": "wired",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "2 camera inputs",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "Sbbbbc1dbbd"
+      ],
+      "conflicts": {
+        "price": "Stores list $389.99 and $429.99"
+      }
+    },
+    {
+      "brand": "Lumora Audio",
+      "name": "9.0-inch multimedia receiver",
+      "model_number": "LM-850",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 699.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Lumora Audio",
+          "availability": null,
+          "source_ids": [
+            "Sa92a506b12"
+          ]
+        },
+        {
+          "amount": 599.99,
+          "currency": "USD",
+          "price_type": "sale",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "Se7f438e574"
+          ]
+        },
+        {
+          "amount": 699.0,
+          "currency": "USD",
+          "price_type": "reference",
+          "retailer": "Dash Depot",
+          "availability": null,
+          "source_ids": [
+            "Se7f438e574"
+          ]
+        }
+      ],
+      "screen_size_inches": 9.0,
+      "display_type": "Capacitive HD touchscreen",
+      "apple_carplay": "wired and wireless",
+      "android_auto": "wired and wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "2 camera inputs",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "Sa92a506b12"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Lumora Audio",
+      "name": "10.1-inch multimedia receiver",
+      "model_number": "LM-1050",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 1099.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Lumora Audio",
+          "availability": null,
+          "source_ids": [
+            "Sabad25bed3"
+          ]
+        }
+      ],
+      "screen_size_inches": 10.1,
+      "display_type": "Floating HD touchscreen",
+      "apple_carplay": "wired and wireless",
+      "android_auto": "wired and wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "unknown",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "2 camera inputs",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "Sabad25bed3"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Tarnvik Sound",
+      "name": "6.8-inch multimedia receiver",
+      "model_number": "TV-30",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 279.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Tarnvik Sound",
+          "availability": null,
+          "source_ids": [
+            "S7e05a74ddc"
+          ]
+        },
+        {
+          "amount": 249.99,
+          "currency": "USD",
+          "price_type": "sale",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "S9321ccde22"
+          ]
+        },
+        {
+          "amount": 279.0,
+          "currency": "USD",
+          "price_type": "reference",
+          "retailer": "Dash Depot",
+          "availability": null,
+          "source_ids": [
+            "S9321ccde22"
+          ]
+        }
+      ],
+      "screen_size_inches": 6.8,
+      "display_type": "Resistive touchscreen",
+      "apple_carplay": "wired",
+      "android_auto": "wired",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "1 rear camera input",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "S7e05a74ddc"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Tarnvik Sound",
+      "name": "7.0-inch multimedia receiver",
+      "model_number": "TV-60",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 499.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Tarnvik Sound",
+          "availability": null,
+          "source_ids": [
+            "Se384c83fee"
+          ]
+        },
+        {
+          "amount": 499.0,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "Sefed1df58c"
+          ]
+        }
+      ],
+      "screen_size_inches": 7.0,
+      "display_type": "Capacitive HD touchscreen",
+      "apple_carplay": "wireless",
+      "android_auto": "wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "3 camera inputs",
+      "warranty": "2 years",
+      "release_date": null,
+      "source_ids": [
+        "Se384c83fee"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Tarnvik Sound",
+      "name": "10.1-inch multimedia receiver",
+      "model_number": "TV-90",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 899.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Tarnvik Sound",
+          "availability": null,
+          "source_ids": [
+            "S232b82ddca"
+          ]
+        },
+        {
+          "amount": 849.99,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "S80fd11ee33"
+          ]
+        }
+      ],
+      "screen_size_inches": 10.1,
+      "display_type": "Floating HD touchscreen",
+      "apple_carplay": "wired and wireless",
+      "android_auto": "wired and wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "yes",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "4 camera inputs",
+      "warranty": "2 years",
+      "release_date": null,
+      "source_ids": [
+        "S232b82ddca"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Quillon Drive",
+      "name": "7.0-inch multimedia receiver",
+      "model_number": "QD-7",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 349.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Quillon Drive",
+          "availability": null,
+          "source_ids": [
+            "S47d40f9406"
+          ]
+        },
+        {
+          "amount": 329.0,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "S69ecb4ec7d"
+          ]
+        }
+      ],
+      "screen_size_inches": 7.0,
+      "display_type": "Capacitive touchscreen",
+      "apple_carplay": "wireless",
+      "android_auto": "wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "1 rear camera input",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "S47d40f9406"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Quillon Drive",
+      "name": "9.0-inch multimedia receiver",
+      "model_number": "QD-9",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 649.0,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "Sa41ef1c50c"
+          ]
+        }
+      ],
+      "screen_size_inches": 9.0,
+      "display_type": "Capacitive touchscreen",
+      "apple_carplay": "wireless",
+      "android_auto": "wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": null,
+      "warranty": null,
+      "release_date": null,
+      "source_ids": [
+        "S488fb0c35b"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Quillon Drive",
+      "name": "11.0-inch multimedia receiver",
+      "model_number": "QD-11",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 1199.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Quillon Drive",
+          "availability": null,
+          "source_ids": [
+            "S1ede2c12c9"
+          ]
+        },
+        {
+          "amount": 1149.0,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "Sf6db5ca9ed"
+          ]
+        }
+      ],
+      "screen_size_inches": 11.0,
+      "display_type": "Floating HD touchscreen",
+      "apple_carplay": "wireless",
+      "android_auto": "wireless",
+      "bluetooth": "yes",
+      "gps_navigation": "yes",
+      "wireless_connectivity": "Bluetooth and Wi-Fi",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "4 camera inputs",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "S1ede2c12c9"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Brasswood Mobile",
+      "name": "6.2-inch multimedia receiver",
+      "model_number": "BW-200",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 199.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Brasswood Mobile",
+          "availability": null,
+          "source_ids": [
+            "S856e19b9f9"
+          ]
+        },
+        {
+          "amount": 179.99,
+          "currency": "USD",
+          "price_type": "retail",
+          "retailer": "Dash Depot",
+          "availability": "In stock",
+          "source_ids": [
+            "S119f18fc21"
+          ]
+        }
+      ],
+      "screen_size_inches": 6.2,
+      "display_type": "Resistive touchscreen",
+      "apple_carplay": "no",
+      "android_auto": "no",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": "1 rear camera input",
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "S856e19b9f9"
+      ],
+      "conflicts": {}
+    },
+    {
+      "brand": "Brasswood Mobile",
+      "name": "6.8-inch multimedia receiver",
+      "model_number": "BW-400",
+      "category": "Multimedia receiver",
+      "prices": [
+        {
+          "amount": 379.0,
+          "currency": "USD",
+          "price_type": "msrp",
+          "retailer": "Brasswood Mobile",
+          "availability": null,
+          "source_ids": [
+            "S3117aa7441"
+          ]
+        }
+      ],
+      "screen_size_inches": 6.8,
+      "display_type": "Capacitive touchscreen",
+      "apple_carplay": "wired",
+      "android_auto": "wired",
+      "bluetooth": "yes",
+      "gps_navigation": "no",
+      "wireless_connectivity": "Bluetooth",
+      "audio_specifications": "4 x 50 W peak",
+      "camera_support": null,
+      "warranty": "1 year",
+      "release_date": null,
+      "source_ids": [
+        "S3117aa7441"
+      ],
+      "conflicts": {}
+    }
+  ],
+  "developments": [
+    {
+      "brand": "Quillon Drive",
+      "kind": "product_launch",
+      "headline": "Quillon Drive announces the QD-11",
+      "summary": "The new receiver has an 11-inch screen and four camera inputs.",
+      "event_date": "2026-12-02",
+      "source_ids": [
+        "S0f2f91c808"
+      ]
+    },
+    {
+      "brand": "Tarnvik Sound",
+      "kind": "partnership",
+      "headline": "Tarnvik Sound works with a camera maker",
+      "summary": "The two companies will sell a bundled truck camera kit.",
+      "event_date": "2026-11-18",
+      "source_ids": [
+        "Sb2ac277cb9"
+      ]
+    },
+    {
+      "brand": "Lumora Audio",
+      "kind": "technology",
+      "headline": "Lumora Audio adds wireless updates",
+      "summary": "Software updates can now be installed over Wi-Fi.",
+      "event_date": "2026-11-05",
+      "source_ids": [
+        "S7b1b59981c"
+      ]
+    },
+    {
+      "brand": "Brasswood Mobile",
+      "kind": "business",
+      "headline": "Brasswood Mobile enters more stores",
+      "summary": "The brand will be sold by a second national chain.",
+      "event_date": "2026-10-09",
+      "source_ids": [
+        "Sbb0867c38d"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "claim": "Lumora Audio LM-450 list price: $299",
+      "subject": "lumoraaudio|lm450",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "S9e402eba04"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-450 store price: $279.99",
+      "subject": "lumoraaudio|lm450",
+      "brand": "Lumora Audio",
+      "confidence": "medium",
+      "source_ids": [
+        "Sfe47d5695a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-450 screen size: 6.8 inches",
+      "subject": "lumoraaudio|lm450",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "S9e402eba04"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-450 Apple CarPlay: wired",
+      "subject": "lumoraaudio|lm450",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "S9e402eba04",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-650 list price: $449",
+      "subject": "lumoraaudio|lm650",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sbbbbc1dbbd"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-650 store price: $429.99",
+      "subject": "lumoraaudio|lm650",
+      "brand": "Lumora Audio",
+      "confidence": "medium",
+      "source_ids": [
+        "Sdc9f1502e1"
+      ],
+      "issues": [
+        "Stores list $389.99 and $429.99"
+      ]
+    },
+    {
+      "claim": "Lumora Audio LM-650 screen size: 6.8 inches",
+      "subject": "lumoraaudio|lm650",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sbbbbc1dbbd"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-650 Apple CarPlay: wired and wireless",
+      "subject": "lumoraaudio|lm650",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sbbbbc1dbbd",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-850 list price: $699",
+      "subject": "lumoraaudio|lm850",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sa92a506b12"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-850 store price: $599.99",
+      "subject": "lumoraaudio|lm850",
+      "brand": "Lumora Audio",
+      "confidence": "medium",
+      "source_ids": [
+        "Se7f438e574"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-850 screen size: 9.0 inches",
+      "subject": "lumoraaudio|lm850",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sa92a506b12"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-850 Apple CarPlay: wired and wireless",
+      "subject": "lumoraaudio|lm850",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sa92a506b12",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-1050 list price: $1,099",
+      "subject": "lumoraaudio|lm1050",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sabad25bed3"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-1050 screen size: 10.1 inches",
+      "subject": "lumoraaudio|lm1050",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sabad25bed3"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio LM-1050 Apple CarPlay: wired and wireless",
+      "subject": "lumoraaudio|lm1050",
+      "brand": "Lumora Audio",
+      "confidence": "high",
+      "source_ids": [
+        "Sabad25bed3",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-30 list price: $279",
+      "subject": "tarnviksound|tv30",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "S7e05a74ddc"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-30 store price: $249.99",
+      "subject": "tarnviksound|tv30",
+      "brand": "Tarnvik Sound",
+      "confidence": "medium",
+      "source_ids": [
+        "S9321ccde22"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-30 screen size: 6.8 inches",
+      "subject": "tarnviksound|tv30",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "S7e05a74ddc"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-30 Apple CarPlay: wired",
+      "subject": "tarnviksound|tv30",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "S7e05a74ddc",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-60 list price: $499",
+      "subject": "tarnviksound|tv60",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "Se384c83fee"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-60 store price: $499",
+      "subject": "tarnviksound|tv60",
+      "brand": "Tarnvik Sound",
+      "confidence": "medium",
+      "source_ids": [
+        "Sefed1df58c"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-60 screen size: 7.0 inches",
+      "subject": "tarnviksound|tv60",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "Se384c83fee"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-60 Apple CarPlay: wireless",
+      "subject": "tarnviksound|tv60",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "Se384c83fee",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-90 list price: $899",
+      "subject": "tarnviksound|tv90",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "S232b82ddca"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-90 store price: $849.99",
+      "subject": "tarnviksound|tv90",
+      "brand": "Tarnvik Sound",
+      "confidence": "medium",
+      "source_ids": [
+        "S80fd11ee33"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-90 screen size: 10.1 inches",
+      "subject": "tarnviksound|tv90",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "S232b82ddca"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound TV-90 Apple CarPlay: wired and wireless",
+      "subject": "tarnviksound|tv90",
+      "brand": "Tarnvik Sound",
+      "confidence": "high",
+      "source_ids": [
+        "S232b82ddca",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-7 list price: $349",
+      "subject": "quillondrive|qd7",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S47d40f9406"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-7 store price: $329",
+      "subject": "quillondrive|qd7",
+      "brand": "Quillon Drive",
+      "confidence": "medium",
+      "source_ids": [
+        "S69ecb4ec7d"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-7 screen size: 7.0 inches",
+      "subject": "quillondrive|qd7",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S47d40f9406"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-7 Apple CarPlay: wireless",
+      "subject": "quillondrive|qd7",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S47d40f9406",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-9 store price: $649",
+      "subject": "quillondrive|qd9",
+      "brand": "Quillon Drive",
+      "confidence": "medium",
+      "source_ids": [
+        "Sa41ef1c50c"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-9 screen size: 9.0 inches",
+      "subject": "quillondrive|qd9",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S488fb0c35b"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-9 Apple CarPlay: wireless",
+      "subject": "quillondrive|qd9",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S488fb0c35b"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-9 camera support could not be fully confirmed",
+      "subject": "quillondrive|qd9",
+      "brand": "Quillon Drive",
+      "confidence": "low",
+      "source_ids": [
+        "Sd487a4ad7a"
+      ],
+      "issues": [
+        "Only partly supported"
+      ]
+    },
+    {
+      "claim": "Quillon Drive QD-11 list price: $1,199",
+      "subject": "quillondrive|qd11",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S1ede2c12c9"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-11 store price: $1,149",
+      "subject": "quillondrive|qd11",
+      "brand": "Quillon Drive",
+      "confidence": "medium",
+      "source_ids": [
+        "Sf6db5ca9ed"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-11 screen size: 11.0 inches",
+      "subject": "quillondrive|qd11",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S1ede2c12c9"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive QD-11 Apple CarPlay: wireless",
+      "subject": "quillondrive|qd11",
+      "brand": "Quillon Drive",
+      "confidence": "high",
+      "source_ids": [
+        "S1ede2c12c9",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-200 list price: $199",
+      "subject": "brasswoodmobile|bw200",
+      "brand": "Brasswood Mobile",
+      "confidence": "high",
+      "source_ids": [
+        "S856e19b9f9"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-200 store price: $179.99",
+      "subject": "brasswoodmobile|bw200",
+      "brand": "Brasswood Mobile",
+      "confidence": "medium",
+      "source_ids": [
+        "S119f18fc21"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-200 screen size: 6.2 inches",
+      "subject": "brasswoodmobile|bw200",
+      "brand": "Brasswood Mobile",
+      "confidence": "high",
+      "source_ids": [
+        "S856e19b9f9"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-200 Apple CarPlay: no",
+      "subject": "brasswoodmobile|bw200",
+      "brand": "Brasswood Mobile",
+      "confidence": "high",
+      "source_ids": [
+        "S856e19b9f9",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-400 list price: $379",
+      "subject": "brasswoodmobile|bw400",
+      "brand": "Brasswood Mobile",
+      "confidence": "high",
+      "source_ids": [
+        "S3117aa7441"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-400 screen size: 6.8 inches",
+      "subject": "brasswoodmobile|bw400",
+      "brand": "Brasswood Mobile",
+      "confidence": "high",
+      "source_ids": [
+        "S3117aa7441"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile BW-400 Apple CarPlay: wired",
+      "subject": "brasswoodmobile|bw400",
+      "brand": "Brasswood Mobile",
+      "confidence": "high",
+      "source_ids": [
+        "S3117aa7441",
+        "Sd487a4ad7a"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio market positioning: Mid-range to premium, with a focus on sound quality",
+      "subject": null,
+      "brand": "Lumora Audio",
+      "confidence": "medium",
+      "source_ids": [
+        "S6242e8fd79"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound market positioning: Premium features at mid-range prices",
+      "subject": null,
+      "brand": "Tarnvik Sound",
+      "confidence": "medium",
+      "source_ids": [
+        "S0b4ef1ebd7"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive market positioning: Wireless as standard",
+      "subject": null,
+      "brand": "Quillon Drive",
+      "confidence": "medium",
+      "source_ids": [
+        "S09e5efedcc"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile market positioning: Entry-level value",
+      "subject": null,
+      "brand": "Brasswood Mobile",
+      "confidence": "medium",
+      "source_ids": [
+        "Sc42a2e7bc8"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Quillon Drive announces the QD-11",
+      "subject": null,
+      "brand": "Quillon Drive",
+      "confidence": "medium",
+      "source_ids": [
+        "S0f2f91c808"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Tarnvik Sound works with a camera maker",
+      "subject": null,
+      "brand": "Tarnvik Sound",
+      "confidence": "medium",
+      "source_ids": [
+        "Sb2ac277cb9"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Lumora Audio adds wireless updates",
+      "subject": null,
+      "brand": "Lumora Audio",
+      "confidence": "medium",
+      "source_ids": [
+        "S7b1b59981c"
+      ],
+      "issues": []
+    },
+    {
+      "claim": "Brasswood Mobile enters more stores",
+      "subject": null,
+      "brand": "Brasswood Mobile",
+      "confidence": "medium",
+      "source_ids": [
+        "Sbb0867c38d"
+      ],
+      "issues": []
+    }
+  ],
+  "strategy": {
+    "brand_comparison": "In this sample, Lumora Audio covers more price points than its rivals. Tarnvik Sound leads on camera inputs, and Quillon Drive offers wireless phone connection on every model.",
+    "pricing_analysis": "Lumora's LM-650 lists at $449, below Tarnvik's TV-60 at $499. At the top, the LM-1050 costs $200 more than the TV-90.",
+    "positioning_analysis": "Lumora sits between Brasswood's budget range and the feature-led ranges of Tarnvik and Quillon.",
+    "competitive_advantages": [
+      {
+        "statement": "Both wired and wireless CarPlay from $449",
+        "rationale": "Quillon models in this sample are wireless only.",
+        "source_ids": [
+          "Sbbbbc1dbbd",
+          "S47d40f9406"
+        ],
+        "search_terms": [],
+        "review_note": null
+      }
+    ],
+    "feature_gaps": [
+      {
+        "statement": "No Lumora model has more than two camera inputs",
+        "rationale": "Tarnvik and Quillon both offer four on their top models.",
+        "source_ids": [
+          "Sabad25bed3",
+          "S232b82ddca",
+          "S1ede2c12c9"
+        ],
+        "search_terms": [],
+        "review_note": null
+      },
+      {
+        "statement": "Lumora's entry model has no wireless CarPlay",
+        "rationale": "Quillon offers it at $349.",
+        "source_ids": [
+          "S9e402eba04",
+          "S47d40f9406"
+        ],
+        "search_terms": [],
+        "review_note": null
+      }
+    ],
+    "innovation_opportunities": [
+      {
+        "statement": "A camera-ready receiver for trucks",
+        "rationale": "Rivals charge premium prices for four camera inputs.",
+        "source_ids": [
+          "S232b82ddca",
+          "S1ede2c12c9"
+        ],
+        "search_terms": [],
+        "review_note": null
+      }
+    ],
+    "competitive_threats": [
+      {
+        "statement": "Quillon brings wireless connection to lower prices",
+        "rationale": "The QD-7 costs $50 more than the LM-450 and adds wireless CarPlay.",
+        "source_ids": [
+          "S47d40f9406",
+          "S9e402eba04"
+        ],
+        "search_terms": [],
+        "review_note": "Sample note: the two models differ in screen size, so the prices are not directly comparable."
+      }
+    ],
+    "swot": {
+      "strengths": [
+        {
+          "statement": "Models across every price tier",
+          "rationale": "Four models from $299 to $1,099.",
+          "source_ids": [
+            "S9e402eba04",
+            "Sabad25bed3"
+          ],
+          "search_terms": [],
+          "review_note": null
+        }
+      ],
+      "weaknesses": [
+        {
+          "statement": "Fewer camera inputs than premium rivals",
+          "rationale": "Two inputs compared with four.",
+          "source_ids": [
+            "Sabad25bed3",
+            "S232b82ddca"
+          ],
+          "search_terms": [],
+          "review_note": null
+        }
+      ],
+      "opportunities": [
+        {
+          "statement": "Add wireless CarPlay to the entry model",
+          "rationale": "It would close the gap with the QD-7.",
+          "source_ids": [
+            "S9e402eba04",
+            "S47d40f9406"
+          ],
+          "search_terms": [],
+          "review_note": null
+        }
+      ],
+      "threats": [
+        {
+          "statement": "Tarnvik offers a longer warranty",
+          "rationale": "Two years on its upper models, compared with one.",
+          "source_ids": [
+            "Se384c83fee",
+            "Sbbbbc1dbbd"
+          ],
+          "search_terms": [],
+          "review_note": null
+        }
+      ]
+    },
+    "recommendations": [
+      {
+        "statement": "Add wireless CarPlay to the LM-450's successor",
+        "rationale": "A rival offers it for $50 more than the LM-450.",
+        "source_ids": [
+          "S9e402eba04",
+          "S47d40f9406"
+        ],
+        "search_terms": [],
+        "review_note": null,
+        "priority": "high"
+      },
+      {
+        "statement": "Offer four camera inputs on the next premium model",
+        "rationale": "Two rivals already do.",
+        "source_ids": [
+          "S232b82ddca",
+          "S1ede2c12c9"
+        ],
+        "search_terms": [],
+        "review_note": null,
+        "priority": "medium"
+      },
+      {
+        "statement": "Review the one-year warranty",
+        "rationale": "Tarnvik offers two years on its upper models.",
+        "source_ids": [
+          "Se384c83fee"
+        ],
+        "search_terms": [],
+        "review_note": null,
+        "priority": "low"
+      }
+    ],
+    "rejected": [
+      {
+        "section": "Weakness",
+        "statement": "No Lumora model offers wireless Android Auto",
+        "reason": "The Lumora LM-850 page lists wired and wireless Android Auto.",
+        "source_ids": [
+          "Sa92a506b12"
+        ]
+      }
+    ],
+    "text_notes": {}
+  },
+  "sources": {
+    "S6242e8fd79": {
+      "title": "Lumora Audio official site (sample)",
+      "url": "https://www.lumora.example/",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S0b4ef1ebd7": {
+      "title": "Tarnvik Sound official site (sample)",
+      "url": "https://www.tarnvik.example/",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S09e5efedcc": {
+      "title": "Quillon Drive official site (sample)",
+      "url": "https://www.quillon.example/",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sc42a2e7bc8": {
+      "title": "Brasswood Mobile official site (sample)",
+      "url": "https://www.brasswood.example/",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sd487a4ad7a": {
+      "title": "Receiver buying guide (sample)",
+      "url": "https://www.cabintech.example/receiver-guide",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "industry_publication",
+      "published_date": "2026-10-20",
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S9e402eba04": {
+      "title": "Lumora Audio LM-450 product page (sample)",
+      "url": "https://www.lumora.example/products/lm-450",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-450, list price $299.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sfe47d5695a": {
+      "title": "Lumora Audio LM-450 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/lm-450",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-450: $279.99, was $299.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sbbbbc1dbbd": {
+      "title": "Lumora Audio LM-650 product page (sample)",
+      "url": "https://www.lumora.example/products/lm-650",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-650, list price $449.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sdc9f1502e1": {
+      "title": "Lumora Audio LM-650 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/lm-650",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-650: $429.99, was $449.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S96cb6e4f54": {
+      "title": "Lumora LM-650 at Audio Lane (sample)",
+      "url": "https://www.audiolane.example/lm-650",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-650: $389.99",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sa92a506b12": {
+      "title": "Lumora Audio LM-850 product page (sample)",
+      "url": "https://www.lumora.example/products/lm-850",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-850, list price $699.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Se7f438e574": {
+      "title": "Lumora Audio LM-850 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/lm-850",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-850: $599.99, was $699.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sabad25bed3": {
+      "title": "Lumora Audio LM-1050 product page (sample)",
+      "url": "https://www.lumora.example/products/lm-1050",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. LM-1050, list price $1099.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S7e05a74ddc": {
+      "title": "Tarnvik Sound TV-30 product page (sample)",
+      "url": "https://www.tarnvik.example/products/tv-30",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. TV-30, list price $279.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S9321ccde22": {
+      "title": "Tarnvik Sound TV-30 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/tv-30",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. TV-30: $249.99, was $279.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Se384c83fee": {
+      "title": "Tarnvik Sound TV-60 product page (sample)",
+      "url": "https://www.tarnvik.example/products/tv-60",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. TV-60, list price $499.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sefed1df58c": {
+      "title": "Tarnvik Sound TV-60 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/tv-60",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. TV-60: $499, was $499.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S232b82ddca": {
+      "title": "Tarnvik Sound TV-90 product page (sample)",
+      "url": "https://www.tarnvik.example/products/tv-90",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. TV-90, list price $899.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S80fd11ee33": {
+      "title": "Tarnvik Sound TV-90 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/tv-90",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. TV-90: $849.99, was $899.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S47d40f9406": {
+      "title": "Quillon Drive QD-7 product page (sample)",
+      "url": "https://www.quillon.example/products/qd-7",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. QD-7, list price $349.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S69ecb4ec7d": {
+      "title": "Quillon Drive QD-7 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/qd-7",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. QD-7: $329, was $349.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S488fb0c35b": {
+      "title": "Quillon Drive QD-9 product page (sample)",
+      "url": "https://www.quillon.example/products/qd-9",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. QD-9, list price $None.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sa41ef1c50c": {
+      "title": "Quillon Drive QD-9 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/qd-9",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. QD-9: $649, was $None.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S1ede2c12c9": {
+      "title": "Quillon Drive QD-11 product page (sample)",
+      "url": "https://www.quillon.example/products/qd-11",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. QD-11, list price $1199.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sf6db5ca9ed": {
+      "title": "Quillon Drive QD-11 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/qd-11",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. QD-11: $1149, was $1199.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S856e19b9f9": {
+      "title": "Brasswood Mobile BW-200 product page (sample)",
+      "url": "https://www.brasswood.example/products/bw-200",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. BW-200, list price $199.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S119f18fc21": {
+      "title": "Brasswood Mobile BW-200 at Dash Depot (sample)",
+      "url": "https://www.dashdepot.example/bw-200",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. BW-200: $179.99, was $199.",
+      "source_type": "retailer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S3117aa7441": {
+      "title": "Brasswood Mobile BW-400 product page (sample)",
+      "url": "https://www.brasswood.example/products/bw-400",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text. BW-400, list price $379.",
+      "source_type": "manufacturer",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S0f2f91c808": {
+      "title": "Quillon Drive announces the QD-11 (sample)",
+      "url": "https://news.cabintech.example/quillon-2026-12-02",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "news",
+      "published_date": "2026-12-02",
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sb2ac277cb9": {
+      "title": "Tarnvik Sound works with a camera maker (sample)",
+      "url": "https://news.cabintech.example/tarnvik-2026-11-18",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "news",
+      "published_date": "2026-11-18",
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S7b1b59981c": {
+      "title": "Lumora Audio adds wireless updates (sample)",
+      "url": "https://news.cabintech.example/lumora-2026-11-05",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "news",
+      "published_date": "2026-11-05",
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sbb0867c38d": {
+      "title": "Brasswood Mobile enters more stores (sample)",
+      "url": "https://news.cabintech.example/brasswood-2026-10-09",
+      "provider": "tavily",
+      "excerpt": "Fictional sample text.",
+      "source_type": "news",
+      "published_date": "2026-10-09",
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "Sb91c73603a": {
+      "title": "Lumora Audio customer reviews (sample)",
+      "url": "https://www.dashdepot.example/lumora/reviews",
+      "provider": "tavily",
+      "excerpt": "Fictional sample reviews. The sound is far clearer than my old radio. It takes a full minute to find my phone again. The screen is easy to read in sunlight. I wish the cheaper one had wireless too. I had to buy a second harness to fit it.",
+      "source_type": "customer_review",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S90058e6bc5": {
+      "title": "Tarnvik Sound customer reviews (sample)",
+      "url": "https://www.dashdepot.example/tarnvik/reviews",
+      "provider": "tavily",
+      "excerpt": "Fictional sample reviews. Three camera inputs were perfect for my truck. You have to press the screen really hard. I installed it myself in one afternoon.",
+      "source_type": "customer_review",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    },
+    "S98e2354ffb": {
+      "title": "Quillon Drive customer reviews (sample)",
+      "url": "https://www.dashdepot.example/quillon/reviews",
+      "provider": "tavily",
+      "excerpt": "Fictional sample reviews. My phone connects before I leave the driveway. It restarted twice on my first long drive.",
+      "source_type": "customer_review",
+      "published_date": null,
+      "retrieved_at": "2026-12-15T10:00:00Z"
+    }
+  },
+  "rejected": [
+    {
+      "claim": "Brasswood BW-400 Bluetooth version: 6.0",
+      "brand": "Brasswood Mobile",
+      "reason": "The cited page does not mention a version."
+    }
+  ],
+  "retry_rounds": 1,
+  "unresolved_gaps": [
+    {
+      "brand": "Quillon Drive",
+      "missing": "Warranty and camera support of the QD-9",
+      "suggested_query": "Quillon QD-9 warranty"
+    }
+  ],
+  "errors": [],
+  "events": [
+    {
+      "agent": "Orchestrator",
+      "status": "completed",
+      "message": "Sample: research plan created",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:00:04Z"
+    },
+    {
+      "agent": "Competitor Discovery",
+      "status": "completed",
+      "message": "Sample: 3 competitors selected",
+      "brand": null,
+      "search_calls": 4,
+      "at": "2026-12-15T10:00:13Z"
+    },
+    {
+      "agent": "Web Research",
+      "status": "completed",
+      "message": "Sample: pages collected",
+      "brand": "Lumora Audio",
+      "search_calls": 6,
+      "at": "2026-12-15T10:00:19Z"
+    },
+    {
+      "agent": "Information Extraction",
+      "status": "completed",
+      "message": "Sample: facts extracted",
+      "brand": "Lumora Audio",
+      "search_calls": 0,
+      "at": "2026-12-15T10:00:24Z"
+    },
+    {
+      "agent": "Web Research",
+      "status": "completed",
+      "message": "Sample: pages collected",
+      "brand": "Tarnvik Sound",
+      "search_calls": 6,
+      "at": "2026-12-15T10:00:30Z"
+    },
+    {
+      "agent": "Information Extraction",
+      "status": "completed",
+      "message": "Sample: facts extracted",
+      "brand": "Tarnvik Sound",
+      "search_calls": 0,
+      "at": "2026-12-15T10:00:35Z"
+    },
+    {
+      "agent": "Web Research",
+      "status": "completed",
+      "message": "Sample: pages collected",
+      "brand": "Quillon Drive",
+      "search_calls": 6,
+      "at": "2026-12-15T10:00:41Z"
+    },
+    {
+      "agent": "Information Extraction",
+      "status": "completed",
+      "message": "Sample: facts extracted",
+      "brand": "Quillon Drive",
+      "search_calls": 0,
+      "at": "2026-12-15T10:00:46Z"
+    },
+    {
+      "agent": "Web Research",
+      "status": "completed",
+      "message": "Sample: pages collected",
+      "brand": "Brasswood Mobile",
+      "search_calls": 6,
+      "at": "2026-12-15T10:00:52Z"
+    },
+    {
+      "agent": "Information Extraction",
+      "status": "completed",
+      "message": "Sample: facts extracted",
+      "brand": "Brasswood Mobile",
+      "search_calls": 0,
+      "at": "2026-12-15T10:00:57Z"
+    },
+    {
+      "agent": "Evidence Validation",
+      "status": "completed",
+      "message": "Sample: 54 facts checked, 1 rejected",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:01:17Z"
+    },
+    {
+      "agent": "Orchestrator",
+      "status": "completed",
+      "message": "Sample: 1 extra research task created",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:01:18Z"
+    },
+    {
+      "agent": "Web Research",
+      "status": "completed",
+      "message": "Sample: extra pages collected",
+      "brand": "Quillon Drive",
+      "search_calls": 2,
+      "at": "2026-12-15T10:01:23Z"
+    },
+    {
+      "agent": "Evidence Validation",
+      "status": "completed",
+      "message": "Sample: new facts checked",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:01:31Z"
+    },
+    {
+      "agent": "Customer Sentiment",
+      "status": "completed",
+      "message": "Sample: 4 customer reviews",
+      "brand": "Lumora Audio",
+      "search_calls": 2,
+      "at": "2026-12-15T10:01:34Z"
+    },
+    {
+      "agent": "Customer Sentiment",
+      "status": "completed",
+      "message": "Sample: 3 customer reviews",
+      "brand": "Tarnvik Sound",
+      "search_calls": 2,
+      "at": "2026-12-15T10:01:37Z"
+    },
+    {
+      "agent": "Customer Sentiment",
+      "status": "completed",
+      "message": "Sample: 2 customer reviews",
+      "brand": "Quillon Drive",
+      "search_calls": 2,
+      "at": "2026-12-15T10:01:40Z"
+    },
+    {
+      "agent": "Customer Sentiment",
+      "status": "completed",
+      "message": "Sample: 0 customer reviews",
+      "brand": "Brasswood Mobile",
+      "search_calls": 2,
+      "at": "2026-12-15T10:01:43Z"
+    },
+    {
+      "agent": "Competitive Strategy",
+      "status": "completed",
+      "message": "Sample: strategy written",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:01:55Z"
+    },
+    {
+      "agent": "Strategy Review",
+      "status": "completed",
+      "message": "Sample: 13 points reviewed, 1 removed, 1 with a note",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:02:10Z"
+    },
+    {
+      "agent": "Orchestrator",
+      "status": "completed",
+      "message": "Sample: report compiled",
+      "brand": null,
+      "search_calls": 0,
+      "at": "2026-12-15T10:02:11Z"
+    }
+  ],
+  "sentiment": [
+    {
+      "brand": "Lumora Audio",
+      "reviews": [
+        {
+          "product": "LM-650",
+          "source_id": "Sb91c73603a",
+          "comments": [
+            {
+              "theme": "sound",
+              "kind": "praise",
+              "summary": "Clear sound",
+              "quote": "The sound is far clearer than my old radio"
+            }
+          ]
+        },
+        {
+          "product": "LM-650",
+          "source_id": "Sb91c73603a",
+          "comments": [
+            {
+              "theme": "connectivity",
+              "kind": "complaint",
+              "summary": "Slow phone reconnection",
+              "quote": "It takes a full minute to find my phone again"
+            },
+            {
+              "theme": "screen",
+              "kind": "praise",
+              "summary": "Easy to read",
+              "quote": "The screen is easy to read in sunlight"
+            }
+          ]
+        },
+        {
+          "product": "LM-450",
+          "source_id": "Sb91c73603a",
+          "comments": [
+            {
+              "theme": "features",
+              "kind": "request",
+              "summary": "Wants wireless connection",
+              "quote": "I wish the cheaper one had wireless too"
+            }
+          ]
+        },
+        {
+          "product": "LM-850",
+          "source_id": "Sb91c73603a",
+          "comments": [
+            {
+              "theme": "installation",
+              "kind": "complaint",
+              "summary": "Extra parts needed",
+              "quote": "I had to buy a second harness to fit it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "brand": "Tarnvik Sound",
+      "reviews": [
+        {
+          "product": "TV-60",
+          "source_id": "S90058e6bc5",
+          "comments": [
+            {
+              "theme": "features",
+              "kind": "praise",
+              "summary": "Camera inputs",
+              "quote": "Three camera inputs were perfect for my truck"
+            }
+          ]
+        },
+        {
+          "product": "TV-30",
+          "source_id": "S90058e6bc5",
+          "comments": [
+            {
+              "theme": "screen",
+              "kind": "complaint",
+              "summary": "Unresponsive screen",
+              "quote": "You have to press the screen really hard"
+            }
+          ]
+        },
+        {
+          "product": "TV-60",
+          "source_id": "S90058e6bc5",
+          "comments": [
+            {
+              "theme": "installation",
+              "kind": "praise",
+              "summary": "Simple to fit",
+              "quote": "I installed it myself in one afternoon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "brand": "Quillon Drive",
+      "reviews": [
+        {
+          "product": "QD-7",
+          "source_id": "S98e2354ffb",
+          "comments": [
+            {
+              "theme": "connectivity",
+              "kind": "praise",
+              "summary": "Fast wireless connection",
+              "quote": "My phone connects before I leave the driveway"
+            }
+          ]
+        },
+        {
+          "product": "QD-9",
+          "source_id": "S98e2354ffb",
+          "comments": [
+            {
+              "theme": "reliability",
+              "kind": "complaint",
+              "summary": "Random restarts",
+              "quote": "It restarted twice on my first long drive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "brand": "Brasswood Mobile",
+      "reviews": []
+    }
+  ],
+  "usage": {
+    "model": "sample/model",
+    "llm_calls": 16,
+    "input_tokens": 310000,
+    "output_tokens": 42000,
+    "cost_usd": 0.052,
+    "seconds": 187.0
+  }
+}
