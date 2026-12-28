@@ -19,6 +19,7 @@ from models.schemas import (
     Product,
     Source,
 )
+from services.product_size import has_screens, size_inches
 from services.sentiment_service import sample_note, top_themes, websites
 
 DEMO_FILE = Path(__file__).resolve().parent.parent / "data" / "sample_research.json"
@@ -163,6 +164,7 @@ def segments(report: FinalReport) -> tuple[dict[str, str], tuple[float, float] |
 def product_table(report: FinalReport) -> pd.DataFrame:
     currency = main_currency(report)
     segment, _ = segments(report)
+    screens = has_screens(report)
     rows = []
     for p in report.products:
         checks = Counter(f.confidence for f in report.findings if f.subject == p.key)
@@ -174,7 +176,7 @@ def product_table(report: FinalReport) -> pd.DataFrame:
                 "Lowest store price": store_price(p, currency),
                 "List price": list_price(p, currency),
                 "Segment": segment.get(p.key),
-                "Screen": p.screen_size_inches,
+                "Screen" if screens else "Size": size_inches(p, screens),
                 "CarPlay": _support(p.apple_carplay),
                 "Android Auto": _support(p.android_auto),
                 "Bluetooth": _support(p.bluetooth),
@@ -243,7 +245,7 @@ def comparison_grid(report: FinalReport, keys: list[str]) -> pd.DataFrame:
                 text = "Not available"
             elif name in ("List price", "Lowest store price"):
                 text = money(value, currency)
-            elif name == "Screen":
+            elif name in ("Screen", "Size"):
                 text = f"{value:g} inches"
             else:
                 text = str(value)
@@ -357,6 +359,7 @@ def _text_support(value: str | None) -> bool | None:
     return not re.match(r"(no|none|not)\b", value.strip(), re.IGNORECASE)
 
 
+LARGE_SCREEN = "Screen of 9 inches or more"
 FEATURES = {
     "Apple CarPlay": lambda p: _any_support(p.apple_carplay),
     "Wireless Apple CarPlay": lambda p: _wireless(p.apple_carplay),
@@ -365,16 +368,24 @@ FEATURES = {
     "Bluetooth": lambda p: _any_support(p.bluetooth),
     "GPS navigation": lambda p: _any_support(p.gps_navigation),
     "Camera support": lambda p: _text_support(p.camera_support),
-    "Screen of 9 inches or more": lambda p: None
+    LARGE_SCREEN: lambda p: None
     if p.screen_size_inches is None
     else p.screen_size_inches >= 9,
 }
 
 
 def feature_matrix(report: FinalReport) -> pd.DataFrame:
-    """One row per feature, one column per brand. Unknown is never shown as "no"."""
+    """One row per feature, one column per brand. Unknown is never shown as "no".
+
+    Features that are unknown for every product are left out: for subwoofers, a row
+    about CarPlay says nothing.
+    """
     rows = []
     for feature, check in FEATURES.items():
+        if feature == LARGE_SCREEN and not has_screens(report):
+            continue
+        if all(check(p) is None for p in report.products):
+            continue
         row = {"Feature": feature}
         for brand in brands(report):
             answers = [check(p) for p in report.products if p.brand == brand]

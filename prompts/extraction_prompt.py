@@ -27,7 +27,9 @@ Rules:
   Skip prices of used, refurbished, pre-owned or open-box units: they are not
   comparable with new ones.
   Add one entry per price per seller. currency is a 3-letter code such as USD.
-- screen_size_inches: digits only, such as "6.8".
+- screen_size_inches: the size of a display screen, digits only, such as "6.8". Use ""
+  for products without a screen. The size of a speaker or subwoofer is not a screen
+  size: put it in audio_specifications.
 - Developments: dated news about this brand and category. Dates are YYYY-MM-DD,
   or "" if not stated.
 """

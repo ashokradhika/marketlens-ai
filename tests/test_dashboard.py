@@ -227,3 +227,24 @@ def test_online_demo_shows_only_the_sample_and_cannot_run_research(monkeypatch):
     assert "fictional" in page.warning[0].value
     assert not page.text_input and not page.sidebar.button and not page.sidebar.selectbox
     assert "secret-test-key" not in str(page)
+
+
+def test_subwoofer_size_is_not_shown_as_a_screen():
+    def subwoofer(model, name, **extra):
+        return Product(brand="Acme", name=name, model_number=model, source_ids=["S1"], **extra)
+
+    report = report_of(
+        subwoofer("W1", "W1 PRO Series 12-inch Subwoofer"),
+        subwoofer("W2", 'Power 13.5" Subwoofer', screen_size_inches=13),  # wrong field
+        subwoofer("W3", "6x9-inch speaker"),
+    )
+    table = data.product_table(report)
+    assert "Screen" not in table
+    assert table["Size"].tolist()[:2] == [12, 13.5] and table["Size"].isna()[2]
+    assert data.feature_matrix(report).empty
+    assert "| Size |" in to_markdown(report) and "| Screen |" not in to_markdown(report)
+
+
+def test_receivers_never_take_the_screen_size_from_the_name():
+    report = report_of(product("A", apple_carplay="wired").model_copy(update={"name": "7-inch kit"}))
+    assert data.product_table(report)["Screen"].isna().all()

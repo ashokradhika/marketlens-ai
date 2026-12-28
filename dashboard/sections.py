@@ -163,6 +163,7 @@ def products(report: FinalReport) -> None:
             "List price": price,
             "Name": st.column_config.TextColumn(width="medium"),
             "Screen": st.column_config.NumberColumn("Screen (inches)", format="%.1f"),
+            "Size": st.column_config.NumberColumn("Size (inches)", format="%.1f"),
             "Source": st.column_config.LinkColumn(display_text="Open page"),
         },
         alt="Products compared by price, screen size and features",
@@ -299,14 +300,19 @@ def _price_chart(prices: pd.DataFrame, currency: str) -> None:
 
 
 def features(report: FinalReport) -> None:
-    st.caption(
-        "✓ at least one model has the feature. ✗ every model is confirmed to lack it. "
-        "? no model is confirmed to have it, and some could not be checked. "
-        "Only the products found in this research are counted."
-    )
-    st.table(
-        data.feature_matrix(report), hide_index=True, alt="Features offered by each brand"
-    )
+    matrix = data.feature_matrix(report)
+    if matrix.empty:
+        st.info(
+            "This table compares car receiver features, such as CarPlay and GPS. "
+            "None were found for these products. See the Products tab for their details."
+        )
+    else:
+        st.caption(
+            "✓ at least one model has the feature. ✗ every model is confirmed to lack it. "
+            "? no model is confirmed to have it, and some could not be checked. "
+            "Only the products found in this research are counted."
+        )
+        st.table(matrix, hide_index=True, alt="Features offered by each brand")
     if report.strategy:
         st.subheader("Feature gaps")
         st.caption(AI_NOTE)

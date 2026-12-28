@@ -17,6 +17,7 @@ from models.schemas import (
     display,
 )
 from services.quality_service import score_report, usage_summary
+from services.product_size import has_screens, size_inches
 from services.sentiment_service import CAUTION, sample_note, top_themes, websites
 
 KIND_TITLES = {
@@ -86,14 +87,15 @@ def to_markdown(report: FinalReport) -> str:
 
     lines += ["## Products", ""]
     if report.products:
+        screens = has_screens(report)
         lines += [
             "Evidence shows how many facts about the product have high, medium or low confidence.",
             "",
-            "| Brand | Product | Model | Prices | Screen | CarPlay | Android Auto "
+            f"| Brand | Product | Model | Prices | {'Screen' if screens else 'Size'} | CarPlay | Android Auto "
             "| Evidence | Sources |",
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
-        lines += [_product_row(p, cite, _evidence(p, report)) for p in report.products]
+        lines += [_product_row(p, cite, _evidence(p, report), screens) for p in report.products]
     else:
         lines.append("Not available")
 
@@ -286,15 +288,16 @@ def _note(text: str | None) -> str:
     return f" *Reviewer's note: {_clean(text)}*" if text else ""
 
 
-def _product_row(p: Product, cite, evidence: str) -> str:
+def _product_row(p: Product, cite, evidence: str, screens: bool) -> str:
     prices = "; ".join(f"{_price(price)} {cite(price.source_ids)}" for price in p.prices)
-    screen = f"{p.screen_size_inches:g} in" if p.screen_size_inches else None
+    inches = size_inches(p, screens)
+    size = f"{inches:g} in" if inches else None
     cells = [
         _clean(p.brand),
         _clean(p.name),
         _clean(display(p.model_number)),
         display(prices),
-        display(screen),
+        display(size),
         _feature(p.apple_carplay),
         _feature(p.android_auto),
         evidence,
