@@ -75,6 +75,53 @@ def _impedance(texts: list[str]) -> str | None:
     return f"{coils} {ohms} ohm" if coils else f"{ohms} ohm"
 
 
+# --- Features: True, False, or None when the text does not say ------------------
+
+HIGH_POWER_WATTS = 500
+AMPLIFIED = re.compile(
+    r"\bamplified\b|\b(?:built-in|integrated|internal)\b[^,;]{0,30}\bamp(?:lifier)?\b", re.IGNORECASE
+)
+PASSIVE = re.compile(r"\bpassive\b", re.IGNORECASE)
+SHALLOW = re.compile(r"\b(?:shallow|slim|thin[- ](?:mount|line))\b", re.IGNORECASE)
+# "for sealed enclosures" means that the buyer has to supply the box.
+NO_BOX = re.compile(
+    r"\bfor (?:sealed|ported) enclosures?\b|\bnon-enclosed\b|\bcomponent (?:car )?subwoofer\b",
+    re.IGNORECASE,
+)
+BOX = re.compile(r"\bpre-?loaded\b|\benclosure\b|\benclosed\b|\bsealed box design\b", re.IGNORECASE)
+
+
+def _text(product: Product) -> str:
+    return f"{product.name}; {product.audio_specifications or ''}"
+
+
+def built_in_amplifier(product: Product) -> bool | None:
+    if AMPLIFIED.search(_text(product)):
+        return True
+    return False if PASSIVE.search(_text(product)) else None
+
+
+def shallow_mount(product: Product) -> bool | None:
+    return True if SHALLOW.search(_text(product)) else None
+
+
+def includes_enclosure(product: Product) -> bool | None:
+    if NO_BOX.search(_text(product)):
+        return False
+    return True if BOX.search(_text(product)) else None
+
+
+def dual_voice_coils(product: Product) -> bool | None:
+    texts = (product.name, product.audio_specifications or "")
+    coils = next((n for text in texts for n, sign in COILS.items() if sign.search(text)), None)
+    return None if coils is None else coils == "Dual"
+
+
+def high_power(product: Product) -> bool | None:
+    watts = rms_watts(product)
+    return None if watts is None else watts >= HIGH_POWER_WATTS
+
+
 # --- Do the collected pages agree? ---------------------------------------------
 
 PASSAGE_CHARS = 220

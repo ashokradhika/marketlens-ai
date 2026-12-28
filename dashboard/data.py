@@ -20,9 +20,15 @@ from models.schemas import (
     Source,
 )
 from services.product_specs import (
+    HIGH_POWER_WATTS,
+    built_in_amplifier,
+    dual_voice_coils,
     has_screens,
+    high_power,
     impedance,
+    includes_enclosure,
     rms_watts,
+    shallow_mount,
     size_inches,
     spec_conflicts,
 )
@@ -374,7 +380,6 @@ def _text_support(value: str | None) -> bool | None:
     return not re.match(r"(no|none|not)\b", value.strip(), re.IGNORECASE)
 
 
-LARGE_SCREEN = "Screen of 9 inches or more"
 FEATURES = {
     "Apple CarPlay": lambda p: _any_support(p.apple_carplay),
     "Wireless Apple CarPlay": lambda p: _wireless(p.apple_carplay),
@@ -383,10 +388,28 @@ FEATURES = {
     "Bluetooth": lambda p: _any_support(p.bluetooth),
     "GPS navigation": lambda p: _any_support(p.gps_navigation),
     "Camera support": lambda p: _text_support(p.camera_support),
-    LARGE_SCREEN: lambda p: None
+    "Screen of 9 inches or more": lambda p: None
     if p.screen_size_inches is None
     else p.screen_size_inches >= 9,
 }
+
+
+# For products without a screen, such as subwoofers and speakers
+SPEAKER_FEATURES = {
+    "Built-in amplifier": built_in_amplifier,
+    "Enclosure included": includes_enclosure,
+    "Shallow mount": shallow_mount,
+    "Dual voice coils": dual_voice_coils,
+    f"{HIGH_POWER_WATTS} W RMS or more": high_power,
+}
+
+
+def _features(report: FinalReport) -> dict:
+    if has_screens(report.products):
+        return FEATURES
+    # Bluetooth can apply to a speaker too, but a screen size cannot.
+    general = {name: check for name, check in FEATURES.items() if not name.startswith("Screen")}
+    return general | SPEAKER_FEATURES
 
 
 def feature_matrix(report: FinalReport) -> pd.DataFrame:
@@ -396,9 +419,8 @@ def feature_matrix(report: FinalReport) -> pd.DataFrame:
     about CarPlay says nothing.
     """
     rows = []
-    for feature, check in FEATURES.items():
-        if feature == LARGE_SCREEN and not has_screens(report.products):
-            continue
+    features = _features(report)
+    for feature, check in features.items():
         if all(check(p) is None for p in report.products):
             continue
         row = {"Feature": feature}

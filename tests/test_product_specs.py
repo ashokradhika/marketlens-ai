@@ -5,7 +5,14 @@ import pytest
 from agents.evidence_validator import build_claims, build_findings
 from dashboard import data
 from models.schemas import Product
-from services.product_specs import rms_watts, spec_conflicts
+from services.product_specs import (
+    built_in_amplifier,
+    dual_voice_coils,
+    includes_enclosure,
+    rms_watts,
+    shallow_mount,
+    spec_conflicts,
+)
 from services.report_service import to_markdown
 from tests.fakes import page
 from tests.test_dashboard import report_of
@@ -78,3 +85,33 @@ def test_conflict_reaches_the_table_the_download_and_the_confidence():
     findings, _ = build_findings(build_claims([], [item], [], "US"), {}, [item], sources)
     [audio] = [f for f in findings if "audio" in f.claim]
     assert any("Sources disagree" in issue for issue in audio.issues)
+
+
+@pytest.mark.parametrize(
+    ("check", "text", "expected"),
+    [
+        (built_in_amplifier, "sealed box, built-in 350 W Class-D amplifier", True),
+        (built_in_amplifier, "Integrated 300 Watts RMS amplifier", True),
+        (built_in_amplifier, "pre-loaded passive subwoofer", False),
+        (built_in_amplifier, "Recommended amplifier power 1100 watts RMS", None),
+        (includes_enclosure, "shallow-mount pre-loaded enclosure", True),
+        (includes_enclosure, "1 ohm SVC Subwoofer for Sealed Enclosures", False),
+        (includes_enclosure, "One-way non-enclosed", False),
+        (includes_enclosure, "0.8 cubic ft sealed box volume", None),
+        (shallow_mount, "12 inch thin-mount L7T", True),
+        (shallow_mount, "300 W RMS", None),
+        (dual_voice_coils, "dual 4-ohm voice coils", True),
+        (dual_voice_coils, "4-ohm single voice coil", False),
+        (dual_voice_coils, "2 ohm", None),
+    ],
+)
+def test_speaker_features_are_unknown_unless_the_text_says(check, text, expected):
+    assert check(subwoofer(text)) is expected
+
+
+def test_speaker_features_appear_in_the_matrix_only_without_screens():
+    speaker = subwoofer("600 W RMS, dual 4-ohm voice coils")
+    rows = data.feature_matrix(report_of(speaker))["Feature"].tolist()
+    assert rows == ["Dual voice coils", "500 W RMS or more"]
+    receiver = speaker.model_copy(update={"apple_carplay": "wired", "model_number": "R-1"})
+    assert "Dual voice coils" not in str(data.feature_matrix(report_of(receiver)))

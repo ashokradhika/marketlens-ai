@@ -241,7 +241,7 @@ def test_subwoofer_size_is_not_shown_as_a_screen():
     table = data.product_table(report)
     assert "Screen" not in table
     assert table["Size"].tolist()[:2] == [12, 13.5] and table["Size"].isna()[2]
-    assert data.feature_matrix(report).empty
+    assert "Screen of 9 inches or more" not in str(data.feature_matrix(report))
     assert "| Size | Power (RMS) | Impedance |" in to_markdown(report) and "| Screen |" not in to_markdown(report)
 
 

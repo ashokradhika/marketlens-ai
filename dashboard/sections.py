@@ -317,8 +317,8 @@ def features(report: FinalReport) -> None:
     matrix = data.feature_matrix(report)
     if matrix.empty:
         st.info(
-            "This table compares car receiver features, such as CarPlay and GPS. "
-            "None were found for these products. See the Products tab for their details."
+            "None of the features this table compares were found for these products. "
+            "See the Products tab for their details."
         )
     else:
         st.caption(
