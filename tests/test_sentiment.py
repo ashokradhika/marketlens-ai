@@ -9,9 +9,16 @@ from agents.customer_sentiment import (
     remove_shared_quotes,
 )
 from models.drafts import CommentDraft, CustomerReviewDraft, SentimentDraft
-from models.schemas import BrandSentiment, CommentKind, ReviewTheme, SourceType
+from models.schemas import (
+    BrandSentiment,
+    CommentKind,
+    CustomerReview,
+    ReviewComment,
+    ReviewTheme,
+    SourceType,
+)
 from services.report_service import to_markdown
-from services.sentiment_service import sample_note, theme_counts, top_themes
+from services.sentiment_service import reviews_by_product, sample_note, theme_counts, top_themes
 from tests.fakes import FakeProvider, page
 from tests.test_dashboard import DEMO
 from tests.test_workflow import REQUEST, fake_llm, respond, run
@@ -169,3 +176,28 @@ def test_foreign_sites(url, foreign):
 def test_review_limit_is_shown():
     full = BrandSentiment.model_construct(brand="Acme", reviews=[None] * 30)
     assert "30-review limit" in sample_note(full)
+
+
+def test_reviews_are_grouped_by_product_with_the_top_theme_first():
+    def customer(product, *comments):
+        made = [ReviewComment(theme=t, kind=k, summary="s", quote="q") for t, k in comments]
+        return CustomerReview(product=product, source_id="S1", comments=made)
+
+    sound, screen, other = ("sound", "praise"), ("screen", "praise"), ("other", "praise")
+    item = BrandSentiment(
+        brand="Acme",
+        reviews=[
+            customer(None, other),
+            customer("X-100", other, other, screen),
+            customer("Acme X100", other, sound, sound),
+            customer("X-100", sound, ("screen", "complaint")),
+        ],
+    )
+    first, unknown = reviews_by_product(item)
+    assert (first.product, len(first.reviews), unknown.product) == ("X-100", 3, None)
+    praise = first.themes(CommentKind.PRAISE)
+    assert [(g.theme.value, g.customers) for g in praise] == [
+        ("sound", 2), ("screen", 1), ("other", 2)
+    ]  # fmt: skip
+    assert len(praise[0].comments) == 3  # one customer made two comments
+    assert first.customers(CommentKind.COMPLAINT) == 1

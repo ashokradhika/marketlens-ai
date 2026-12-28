@@ -7,13 +7,27 @@ import streamlit as st
 
 from dashboard import data
 from dashboard.data import money, safe, source_links
-from models.schemas import Confidence, FinalReport, Insight, display
+from models.schemas import (
+    CommentKind,
+    Confidence,
+    FinalReport,
+    Insight,
+    ReviewComment,
+    display,
+)
 from services import history_service, report_service
 from services.quality_service import score_report, usage_summary
-from services.sentiment_service import CAUTION
+from services.sentiment_service import (
+    CAUTION,
+    ProductReviews,
+    reviews_by_product,
+    sample_note,
+    websites,
+)
 
 AI_NOTE = "AI-generated opinion based on the findings, not verified fact. Have a person review it."
 MISSING = "Not available"
+TOP_THEMES = 3  # themes shown for each product before "Show more"
 
 # Color, shape and size of each price type. Shape makes the chart work without
 # color. Larger marks are drawn first, so equal prices stay visible inside them.
@@ -318,6 +332,27 @@ def customers(report: FinalReport) -> None:
         st.info("Customer reviews were not part of this research.")
         return
     st.warning(CAUTION, icon=":material/group:")
+    with_reviews = {item.brand: item for item in report.sentiment if item.reviews}
+    if not with_reviews:
+        st.info("No customer reviews were found.")
+        return
+    brand = st.segmented_control(
+        "Brand",
+        list(with_reviews),
+        default=next(iter(with_reviews)),
+        required=True,
+        key=f"r{report.research_id}",
+    )
+    item = with_reviews[brand]
+    products = reviews_by_product(item)
+    st.caption(
+        f"{_count(len(item.reviews), 'review')} from {', '.join(websites(item, report))}. "
+        f"{sample_note(item)}. The most reviewed product comes first."
+    )
+    for product in products:
+        _product_reviews(product, report)
+
+    st.subheader("Compare brands")
     st.caption("Numbers in brackets count customers who mentioned the theme.")
     st.dataframe(
         data.sentiment_table(report),
@@ -326,56 +361,65 @@ def customers(report: FinalReport) -> None:
         height="content",
         alt="Number of reviews and main themes for each brand",
     )
-    with_reviews = {item.brand: item for item in report.sentiment if item.reviews}
-    if not with_reviews:
-        st.info("No customer reviews were found.")
-        return
-    brand = st.selectbox("Brand", list(with_reviews), key=f"r{report.research_id}")
-    item = with_reviews[brand]
-    themes = data.theme_table(item)
-    st.subheader("What customers mention")
-    series = {"Praise": "#257DE0", "Complaints": "#F47230", "Requests": "#8A94A6"}
-    st.echarts_chart(
-        {
-            "legend": {"top": 0},
-            "tooltip": {"trigger": "axis", "renderMode": "richText"},
-            "grid": {"top": 40, "left": 8, "right": 24, "bottom": 32, "containLabel": True},
-            "dataset": {"source": themes},
-            "xAxis": {
-                "type": "value",
-                "minInterval": 1,
-                "name": "Customers",
-                "nameLocation": "middle",
-                "nameGap": 28,
+    with st.expander(f"All {safe(brand)} comments in one sortable table"):
+        st.dataframe(
+            data.comment_table(item, report),
+            hide_index=True,
+            placeholder="Not stated",
+            column_config={
+                "Point": st.column_config.TextColumn(width="medium"),
+                "Customer's words": st.column_config.TextColumn(width="large"),
+                "Source": st.column_config.LinkColumn(display_text="Open page"),
             },
-            "yAxis": {"type": "category", "inverse": True},
-            "series": [
-                {
-                    "type": "bar",
-                    "name": name,
-                    "encode": {"x": name, "y": "Theme"},
-                    "itemStyle": {"color": color},
-                }
-                for name, color in series.items()
-                if themes[name].sum()
-            ],
-        },
-        height=110 + 48 * len(themes),
-        alt=f"Themes in {len(item.reviews)} reviews of {brand}. "
-        f"Most mentioned: {themes['Theme'].iloc[0]}",
-    )
-    st.subheader("Comments")
-    st.caption("Each quote was checked by code to be on the linked page.")
-    st.dataframe(
-        data.comment_table(item, report),
-        hide_index=True,
-        placeholder="Not stated",
-        column_config={
-            "Point": st.column_config.TextColumn(width="medium"),
-            "Customer's words": st.column_config.TextColumn(width="large"),
-            "Source": st.column_config.LinkColumn(display_text="Open page"),
-        },
-        alt=f"Customer comments about {brand} with quotes and sources",
+            alt=f"Customer comments about {brand} with quotes and sources",
+        )
+
+
+def _count(number: int, word: str) -> str:
+    return f"{number} {word}{'' if number == 1 else 's'}"
+
+
+def _product_reviews(product: ProductReviews, report: FinalReport) -> None:
+    """One card: praise on the left, complaints on the right, requests below."""
+    with st.container(border=True):
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.subheader(safe(product.product or "Product not stated"), anchor=False)
+            st.caption(_count(len(product.reviews), "review"), width="content")
+        left, right = st.columns(2, gap="large")
+        with left:
+            _comments(product, CommentKind.PRAISE, ":green[:material/thumb_up:] Praise", report)
+        with right:
+            _comments(
+                product, CommentKind.COMPLAINT, ":orange[:material/thumb_down:] Complaints", report
+            )
+        if product.customers(CommentKind.REQUEST):
+            _comments(product, CommentKind.REQUEST, ":material/lightbulb: Requests", report)
+
+
+def _comments(
+    product: ProductReviews, kind: CommentKind, title: str, report: FinalReport
+) -> None:
+    """The top themes with one example each. The rest opens on request."""
+    themes = product.themes(kind)
+    if not themes:
+        st.markdown(f"**{title}**")
+        st.caption("None in these reviews")
+        return
+    st.markdown(f"**{title}** · {_count(product.customers(kind), 'customer')}")
+    for group in themes[:TOP_THEMES]:
+        _comment(group.comments[0], report, f"**{group.theme.value.capitalize()} ({group.customers})**: ")
+    rest = [(g, c) for n, g in enumerate(themes) for c in g.comments[1 if n < TOP_THEMES else 0 :]]
+    if rest:
+        with st.expander(f"Show {len(rest)} more"):
+            for group, comment in rest:
+                _comment(comment, report, f"**{group.theme.value.capitalize()}**: ")
+
+
+def _comment(item: tuple[ReviewComment, str], report: FinalReport, start: str) -> None:
+    comment, source_id = item
+    st.markdown(
+        f"{start}{safe(comment.summary)}  \n"
+        f":small[“{safe(comment.quote)}” {source_links([source_id], report)}]"
     )
 
 

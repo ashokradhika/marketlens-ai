@@ -19,7 +19,7 @@ from models.schemas import (
     Product,
     Source,
 )
-from services.sentiment_service import sample_note, theme_counts, top_themes, websites
+from services.sentiment_service import sample_note, top_themes, websites
 
 DEMO_FILE = Path(__file__).resolve().parent.parent / "data" / "sample_research.json"
 
@@ -408,20 +408,6 @@ def sentiment_table(report: FinalReport) -> pd.DataFrame:
                 "Requests": top_themes(item, CommentKind.REQUEST) or None,
             }
             for item in report.sentiment or []
-        ]
-    )
-
-
-def theme_table(item: BrandSentiment) -> pd.DataFrame:
-    return pd.DataFrame(
-        [
-            {
-                "Theme": theme.value.capitalize(),
-                "Praise": counts[CommentKind.PRAISE],
-                "Complaints": counts[CommentKind.COMPLAINT],
-                "Requests": counts[CommentKind.REQUEST],
-            }
-            for theme, counts in theme_counts(item).items()
         ]
     )
 
