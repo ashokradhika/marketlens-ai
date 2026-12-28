@@ -142,6 +142,13 @@ def products(report: FinalReport) -> None:
         st.info("Choose at least one product to compare.")
 
     st.subheader("All products")
+    if (disputed := table[table["Conflicts"].notna()]).size:
+        names = ", ".join(f"{b} {m}" for b, m in zip(disputed["Brand"], disputed["Model"]))
+        st.warning(
+            f"**Sources disagree about {_count(len(disputed), 'product')}:** {safe(names)}. "
+            "See the Conflicts column, and check the maker's specifications before relying on them.",
+            icon=":material/compare_arrows:",
+        )
     options = data.brands(report)
     chosen = st.pills(
         "Brands", options, selection_mode="multi", default=options, key=f"b{report.research_id}"
@@ -162,6 +169,7 @@ def products(report: FinalReport) -> None:
             "Lowest store price": price,
             "List price": price,
             "Name": st.column_config.TextColumn(width="medium"),
+            "Conflicts": st.column_config.TextColumn(width="large"),
             "Screen": st.column_config.NumberColumn("Screen (inches)", format="%.1f"),
             "Size": st.column_config.NumberColumn("Size (inches)", format="%.1f"),
             "Power": st.column_config.NumberColumn(

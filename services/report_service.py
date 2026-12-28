@@ -17,7 +17,13 @@ from models.schemas import (
     display,
 )
 from services.quality_service import score_report, usage_summary
-from services.product_specs import has_screens, impedance, rms_watts, size_inches
+from services.product_specs import (
+    has_screens,
+    impedance,
+    rms_watts,
+    size_inches,
+    spec_conflicts,
+)
 from services.sentiment_service import CAUTION, sample_note, top_themes, websites
 
 KIND_TITLES = {
@@ -87,7 +93,7 @@ def to_markdown(report: FinalReport) -> str:
 
     lines += ["## Products", ""]
     if report.products:
-        screens = has_screens(report)
+        screens = has_screens(report.products)
         lines += [
             "Evidence shows how many facts about the product have high, medium or low confidence.",
             "",
@@ -97,6 +103,15 @@ def to_markdown(report: FinalReport) -> str:
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
         lines += [_product_row(p, cite, _evidence(p, report), screens) for p in report.products]
+        disputed = [
+            f"- {_clean(p.label)}: {name.replace('_', ' ')} {_clean(text)}"
+            for p in report.products
+            for name, text in (
+                p.conflicts | ({} if screens else spec_conflicts(p, report.sources))
+            ).items()
+        ]
+        if disputed:
+            lines += ["", "**Sources disagree. Check the maker's specifications:**", "", *disputed]
     else:
         lines.append("Not available")
 

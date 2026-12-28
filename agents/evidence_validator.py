@@ -40,6 +40,7 @@ from models.schemas import (
 )
 from prompts.validation_prompt import GAP_SYSTEM, VALIDATION_SYSTEM, gap_user, validation_user
 from services.llm_service import LLMError, ask_structured
+from services.product_specs import has_screens, spec_conflicts
 from workflows.state import ResearchState
 
 AGENT = "Evidence Validation"
@@ -309,6 +310,11 @@ def build_findings(
     sources: dict[str, Source],
 ) -> tuple[list[Finding], list[RejectedClaim]]:
     issues_by_product = {p.key: price_issues(p) | p.conflicts for p in products}
+    if not has_screens(products):
+        for p in products:
+            if found := spec_conflicts(p, sources):
+                text = "; ".join(f"{name} {detail}" for name, detail in found.items())
+                issues_by_product[p.key] |= {"audio_specifications": f"Sources disagree: {text}"}
     findings, rejected = [], []
     for claim in claims:
         check = checks.get(claim.key)

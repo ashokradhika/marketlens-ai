@@ -19,7 +19,13 @@ from models.schemas import (
     Product,
     Source,
 )
-from services.product_specs import has_screens, impedance, rms_watts, size_inches
+from services.product_specs import (
+    has_screens,
+    impedance,
+    rms_watts,
+    size_inches,
+    spec_conflicts,
+)
 from services.sentiment_service import sample_note, top_themes, websites
 
 DEMO_FILE = Path(__file__).resolve().parent.parent / "data" / "sample_research.json"
@@ -164,10 +170,11 @@ def segments(report: FinalReport) -> tuple[dict[str, str], tuple[float, float] |
 def product_table(report: FinalReport) -> pd.DataFrame:
     currency = main_currency(report)
     segment, _ = segments(report)
-    screens = has_screens(report)
+    screens = has_screens(report.products)
     rows = []
     for p in report.products:
         checks = Counter(f.confidence for f in report.findings if f.subject == p.key)
+        conflicts = p.conflicts | ({} if screens else spec_conflicts(p, report.sources))
         rows.append(
             {
                 "Brand": p.brand,
@@ -191,7 +198,10 @@ def product_table(report: FinalReport) -> pd.DataFrame:
                 "Warranty": p.warranty,
                 "Released": p.release_date,
                 "Evidence": confidence_text(checks),
-                "Conflicts": "; ".join(f"{k}: {v}" for k, v in p.conflicts.items()) or None,
+                "Conflicts": "; ".join(
+                    f"{k.replace('_', ' ').capitalize()}: {v}" for k, v in conflicts.items()
+                )
+                or None,
                 "Source": first_url(p.source_ids, report),
             }
         )
@@ -387,7 +397,7 @@ def feature_matrix(report: FinalReport) -> pd.DataFrame:
     """
     rows = []
     for feature, check in FEATURES.items():
-        if feature == LARGE_SCREEN and not has_screens(report):
+        if feature == LARGE_SCREEN and not has_screens(report.products):
             continue
         if all(check(p) is None for p in report.products):
             continue

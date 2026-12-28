@@ -91,7 +91,7 @@ def _completeness(report: FinalReport) -> Metric:
         profile = profiles.get(name)
         checks.append(bool(profile and profile.market_positioning))
         checks.append(sum(p.brand == name for p in report.products) >= ENOUGH_PRODUCTS)
-    screens = has_screens(report)
+    screens = has_screens(report.products)
     for p in report.products:
         checks += [
             bool(p.prices),
