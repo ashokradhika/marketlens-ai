@@ -30,6 +30,8 @@ Rules:
 - screen_size_inches: the size of a display screen, digits only, such as "6.8". Use ""
   for products without a screen. The size of a speaker or subwoofer is not a screen
   size: put it in audio_specifications.
+- audio_specifications of speakers, subwoofers and amplifiers: start with RMS power and
+  impedance if stated, such as "600 W RMS, 1200 W peak, dual 4-ohm voice coils".
 - Developments: dated news about this brand and category. Dates are YYYY-MM-DD,
   or "" if not stated.
 """

@@ -17,6 +17,7 @@ from models.schemas import (
     Product,
     StrategyAnalysis,
 )
+from services.product_specs import has_screens, impedance, rms_watts, size_inches
 
 GOOD, FAIR = 80, 50
 REVIEW_AGENT = "Strategy Review"
@@ -90,8 +91,13 @@ def _completeness(report: FinalReport) -> Metric:
         profile = profiles.get(name)
         checks.append(bool(profile and profile.market_positioning))
         checks.append(sum(p.brand == name for p in report.products) >= ENOUGH_PRODUCTS)
+    screens = has_screens(report)
     for p in report.products:
-        checks += [bool(p.prices), bool(p.model_number), _known(p) >= ENOUGH_SPECIFICATIONS]
+        checks += [
+            bool(p.prices),
+            bool(p.model_number),
+            _known(p, screens) >= ENOUGH_SPECIFICATIONS,
+        ]
     return _share(
         "Research completeness",
         sum(checks),
@@ -102,8 +108,11 @@ def _completeness(report: FinalReport) -> Metric:
     )
 
 
-def _known(product: Product) -> int:
-    values = [getattr(product, name) for name in SPECIFICATIONS]
+def _known(product: Product, screens: bool) -> int:
+    values = [getattr(product, name) for name in SPECIFICATIONS if name != "screen_size_inches"]
+    values.append(size_inches(product, screens))
+    if not screens:  # a subwoofer cannot have CarPlay, but it has power and impedance
+        values += [rms_watts(product), impedance(product)]
     return sum(v is not None and v is not FeatureSupport.UNKNOWN for v in values)
 
 

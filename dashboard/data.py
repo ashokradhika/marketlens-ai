@@ -19,7 +19,7 @@ from models.schemas import (
     Product,
     Source,
 )
-from services.product_size import has_screens, size_inches
+from services.product_specs import has_screens, impedance, rms_watts, size_inches
 from services.sentiment_service import sample_note, top_themes, websites
 
 DEMO_FILE = Path(__file__).resolve().parent.parent / "data" / "sample_research.json"
@@ -177,6 +177,9 @@ def product_table(report: FinalReport) -> pd.DataFrame:
                 "List price": list_price(p, currency),
                 "Segment": segment.get(p.key),
                 "Screen" if screens else "Size": size_inches(p, screens),
+                # Receivers list watts per channel, which stay in the Audio column.
+                "Power": None if screens else rms_watts(p),
+                "Impedance": None if screens else impedance(p),
                 "CarPlay": _support(p.apple_carplay),
                 "Android Auto": _support(p.android_auto),
                 "Bluetooth": _support(p.bluetooth),
@@ -247,6 +250,8 @@ def comparison_grid(report: FinalReport, keys: list[str]) -> pd.DataFrame:
                 text = money(value, currency)
             elif name in ("Screen", "Size"):
                 text = f"{value:g} inches"
+            elif name == "Power":
+                text = f"{value:,.0f} W RMS"
             else:
                 text = str(value)
             line[products[key].label] = safe(text)

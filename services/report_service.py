@@ -17,7 +17,7 @@ from models.schemas import (
     display,
 )
 from services.quality_service import score_report, usage_summary
-from services.product_size import has_screens, size_inches
+from services.product_specs import has_screens, impedance, rms_watts, size_inches
 from services.sentiment_service import CAUTION, sample_note, top_themes, websites
 
 KIND_TITLES = {
@@ -91,7 +91,8 @@ def to_markdown(report: FinalReport) -> str:
         lines += [
             "Evidence shows how many facts about the product have high, medium or low confidence.",
             "",
-            f"| Brand | Product | Model | Prices | {'Screen' if screens else 'Size'} | CarPlay | Android Auto "
+            f"| Brand | Product | Model | Prices | "
+            f"{'Screen | CarPlay | Android Auto' if screens else 'Size | Power (RMS) | Impedance'} "
             "| Evidence | Sources |",
             "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
@@ -292,14 +293,18 @@ def _product_row(p: Product, cite, evidence: str, screens: bool) -> str:
     prices = "; ".join(f"{_price(price)} {cite(price.source_ids)}" for price in p.prices)
     inches = size_inches(p, screens)
     size = f"{inches:g} in" if inches else None
+    if screens:
+        details = [_feature(p.apple_carplay), _feature(p.android_auto)]
+    else:
+        watts = rms_watts(p)
+        details = [display(f"{watts:,.0f} W" if watts else None), display(impedance(p))]
     cells = [
         _clean(p.brand),
         _clean(p.name),
         _clean(display(p.model_number)),
         display(prices),
         display(size),
-        _feature(p.apple_carplay),
-        _feature(p.android_auto),
+        *details,
         evidence,
         cite(p.source_ids),
     ]

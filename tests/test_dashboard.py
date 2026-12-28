@@ -242,9 +242,31 @@ def test_subwoofer_size_is_not_shown_as_a_screen():
     assert "Screen" not in table
     assert table["Size"].tolist()[:2] == [12, 13.5] and table["Size"].isna()[2]
     assert data.feature_matrix(report).empty
-    assert "| Size |" in to_markdown(report) and "| Screen |" not in to_markdown(report)
+    assert "| Size | Power (RMS) | Impedance |" in to_markdown(report) and "| Screen |" not in to_markdown(report)
 
 
 def test_receivers_never_take_the_screen_size_from_the_name():
     report = report_of(product("A", apple_carplay="wired").model_copy(update={"name": "7-inch kit"}))
     assert data.product_table(report)["Screen"].isna().all()
+
+
+@pytest.mark.parametrize(
+    ("name", "audio", "watts", "ohms"),
+    [
+        ("Sub", "1100 W max power, 250 W RMS, single 4-ohm voice coil", 250, "Single 4 ohm"),
+        ("Sub", "RMS 50-100W, peak 200W, single 4 ohm voice coil", 100, "Single 4 ohm"),
+        ("Sub", "100-350 watts RMS (175 watts per coil); 700 watts peak", 350, None),
+        ("Sub", "3500 W max power, 1800 W nominal", 1800, None),
+        ("Sub", "1300 W, built-in 350 W Class-D amplifier", None, None),
+        ("Sub", "1,200 Watts RMS", 1200, None),
+        ('Punch 15" 4-Ohm DVC Subwoofer', None, None, "Dual 4 ohm"),
+        ("Sub", "Impedance 4 DVC ohm; Re 0.9 Ω", None, "Dual 4 ohm"),
+        ('10" 1Ω SVC Sub', "dual wound single 2.5 in copper voice coil", None, "Single 1 ohm"),
+        ("CompQ 15 inch 2 Ohm Subwoofer", None, None, "2 ohm"),
+        ("Sub", "dual 1.5-ohm voice coils", None, "Dual 1.5 ohm"),
+    ],
+)
+def test_power_and_impedance_are_read_from_the_text(name, audio, watts, ohms):
+    item = Product(brand="Acme", name=name, audio_specifications=audio, source_ids=["S1"])
+    row = data.product_table(report_of(item)).iloc[0]
+    assert (row["Power"], row["Impedance"]) == (watts, ohms)

@@ -164,6 +164,12 @@ def products(report: FinalReport) -> None:
             "Name": st.column_config.TextColumn(width="medium"),
             "Screen": st.column_config.NumberColumn("Screen (inches)", format="%.1f"),
             "Size": st.column_config.NumberColumn("Size (inches)", format="%.1f"),
+            "Power": st.column_config.NumberColumn(
+                "Power (W RMS)",
+                format="%.0f",
+                help="Continuous power, also called nominal. Peak and max power are not used. "
+                "If a source gives a range, this is the upper value.",
+            ),
             "Source": st.column_config.LinkColumn(display_text="Open page"),
         },
         alt="Products compared by price, screen size and features",

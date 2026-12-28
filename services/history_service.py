@@ -18,7 +18,7 @@ from models.schemas import FinalReport, PriceType, ResearchRequest
 from services.quality_service import score_report
 
 DATABASE_NAME = "history.sqlite3"
-VERSION = 3  # raise this when the tables change: old databases are then rebuilt
+VERSION = 4  # raise this when the tables change: old databases are then rebuilt
 TABLES = """
 CREATE TABLE runs (
     file TEXT PRIMARY KEY,
