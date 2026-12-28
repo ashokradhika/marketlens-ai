@@ -216,3 +216,14 @@ def test_comparison_grid_has_products_across_and_features_down():
     assert list(grid.columns) == ["Acme A", "Bolt C"]
     assert grid.loc["Screen"].tolist() == ["7 inches", "Not available"]
     assert "Warranty" not in grid.index  # nobody has it, so the row is left out
+
+
+def test_online_demo_shows_only_the_sample_and_cannot_run_research(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "secret-test-key")
+    monkeypatch.setenv("TAVILY_API_KEY", "secret-test-key")
+    page = AppTest.from_file("../online_demo/demo_app.py", default_timeout=30).run()
+    assert not page.exception
+    assert DEMO.request.company in [title.value for title in page.title]
+    assert "fictional" in page.warning[0].value
+    assert not page.text_input and not page.sidebar.button and not page.sidebar.selectbox
+    assert "secret-test-key" not in str(page)

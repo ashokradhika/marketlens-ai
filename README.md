@@ -179,6 +179,8 @@ built from the saved JSON reports. Deleting that file is safe: it is rebuilt.
 | `models/drafts.py` | Simple shapes the LLM fills in before checking |
 | `workflows/research_graph.py` | Connects the agents with LangGraph |
 | `app.py` | The dashboard page |
+| `online_demo/` | Public demo page: sample data only, cannot run research |
+| `dashboard/page.py` | Lays out one report; shared by the dashboard and the demo |
 | `dashboard/data.py` | Turns a report into tables and price segments |
 | `dashboard/sections.py` | Draws each tab |
 | `dashboard/runner.py` | Runs live research in the background |
